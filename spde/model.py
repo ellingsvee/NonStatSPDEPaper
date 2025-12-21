@@ -4,10 +4,8 @@ os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
-import copy
 from typing import Optional
 
-import torch
 
 from spde.inference import Inference
 from spde.matrices import Matrices

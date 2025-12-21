@@ -2,7 +2,6 @@ from typing import List
 
 import torch
 from spde_model import SPDEModel
-from spde_parameters import Parameters
 from torch.profiler import ProfilerActivity, profile
 
 

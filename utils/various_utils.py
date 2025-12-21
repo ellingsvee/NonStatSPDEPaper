@@ -1,15 +1,9 @@
-import math
-from typing import Optional, Tuple, Union
+from typing import Tuple, Union
 
 import matplotlib.pyplot as plt
 import numpy as np
-import scipy as sp
-import scipy.sparse as sparse
-import scipy.stats as stats
 import torch
 from scipy.special import gamma, kv
-from sksparse.cholmod import Factor as CholeskyDecomposition
-from sksparse.cholmod import cholesky
 
 
 def matern_covariance(

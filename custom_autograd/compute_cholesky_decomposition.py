@@ -1,14 +1,12 @@
-from typing import Any, Dict, Optional, Tuple, Type, Union
+from typing import Optional
 
-import numpy as np
 import scipy.sparse as sparse
 import torch
 from sksparse.cholmod import Factor as CholeskyDecomposition
-from sksparse.cholmod import analyze, analyze_AAt, cholesky
+from sksparse.cholmod import analyze
 
 from utils.scipy_torch_conversion import (
     numpy_to_tensor,
-    scipy_csc_to_torch_coo,
     tensor_to_numpy,
     torch_coo_to_scipy_csc,
 )

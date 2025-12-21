@@ -1,9 +1,4 @@
-import matplotlib as mpl
-import matplotlib.pyplot as plt
-import matplotlib.ticker as ticker
-import numpy as np
 import pandas as pd
-import seaborn as sns
 
 
 def expand_rmse_crps_and_coverages(df: pd.DataFrame, include_coverage=False):

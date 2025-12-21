@@ -1,7 +1,6 @@
-from typing import List, Optional, Tuple, Union
+from typing import Optional, Union
 
 import matplotlib.pyplot as plt
-import numpy as np
 import torch
 from scipy import optimize
 
