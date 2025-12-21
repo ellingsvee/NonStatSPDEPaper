@@ -2,7 +2,6 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 import torch
-from torch._C import dtype
 
 from spde.basis import Basis
 from spde.mesh import Mesh
@@ -243,12 +242,12 @@ class Parameters:
         return torch.exp(v_norm)
 
     def print_parameters(self) -> None:
-        def format(x: torch.Tensor):
+        def format_val(x: torch.Tensor):
             return np.round(x.data.numpy(), 3)
 
-        print_str = f"-- nu: {format(self.nu)}, sigmae: {format(self.sigmae)}, theta_logkappa: {format(self.theta_logkappa)}, theta_logsigma: {format(self.theta_logsigma)}"
+        print_str = f"-- nu: {format_val(self.nu)}, sigmae: {format_val(self.sigmae)}, theta_logkappa: {format_val(self.theta_logkappa)}, theta_logsigma: {format_val(self.theta_logsigma)}"
         if self.anisotropy:
-            print_str += f"\n-- theta_vx: {format(self.theta_vx)}, theta_vy: {format(self.theta_vy)}"
+            print_str += f"\n-- theta_vx: {format_val(self.theta_vx)}, theta_vy: {format_val(self.theta_vy)}"
 
         print(print_str)
 
