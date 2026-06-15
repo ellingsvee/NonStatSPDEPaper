@@ -1,0 +1,124 @@
+{
+  "name": "sinmod",
+  "data": {
+    "kind": "processed_pickle",
+    "data_path": "examples/real_data/data/sinmod/data_and_locs_samples_20200502.pkl",
+    "legacy_mesh_path": "examples/real_data/data/sinmod/mesh.pkl"
+  },
+  "preprocess": {
+    "center": "location",
+    "scale": "none",
+    "drop_nan_locations": true,
+    "plot_sample": 0,
+    "noise_sd": 0.1,
+    "noise_seed": 123
+  },
+  "split": {
+    "seed": 1,
+    "n_train": 1200,
+    "n_pred": 1200
+  },
+  "mesh": {
+    "source": "legacy",
+    "fallback_source": "locations"
+  },
+  "fit": {
+    "m": 2,
+    "m_beta": 1,
+    "anisotropy": true,
+    "initial_range": 1200.0,
+    "initial_sigma": 1.0,
+    "initial_sigmae": 0.1,
+    "form": "marginal"
+  },
+  "init": {
+    "lognu": -0.6931471805599453,
+    "logsigmae": -2.302585092994046,
+    "logkappa0": null,
+    "logsigma0": null,
+    "v0": 0.01
+  },
+  "jitter": {
+    "enabled": true,
+    "fraction": 0.25
+  },
+  "priors": {
+    "nu_upper_bound": 2.0,
+    "nu_mean": 1.0,
+    "nu_hpd_length": 1.8,
+    "sigmae_bound": 0.1,
+    "sigmae_alpha": 0.5,
+    "range_bound": 1200.0,
+    "range_alpha": 0.5,
+    "sigma_bound": 1.0,
+    "sigma_alpha": 0.5,
+    "anisotropy_bound": 4.0,
+    "anisotropy_alpha": 0.05
+  },
+  "penalties": {
+    "range": 1.0,
+    "sd": 1.0,
+    "anisotropy": 1.0,
+    "mean_covariates": 1.0,
+    "calibrate_ns": true,
+    "c_ns_range": 10.0,
+    "c_ns_sd": 10.0,
+    "c_ns_anisotropy": 10.0,
+    "ns_alpha": 0.05,
+    "ns_samples": 20000,
+    "ns_seed": 0
+  },
+  "optimization": {
+    "max_iter": 500,
+    "lbfgs_iter": 200,
+    "lr": 0.01,
+    "ftol_rel": 1e-6,
+    "gtol": 1e-6,
+    "log_every": 1000
+  },
+  "evaluation": {
+    "n_obs_values": [
+      10,
+      25,
+      50,
+      100,
+      250
+    ],
+    "subset_seed": 1,
+    "max_realizations": 10,
+    "add_observation_noise_to_scores": true,
+    "refit": false
+  },
+  "plots": {
+    "make_plots": true,
+    "quiver_stride": 5,
+    "crop_to_domain": true
+  },
+  "models": [
+    {
+      "name": "frac_non_stat",
+      "nu": 0.5,
+      "n_freqs": 2,
+      "fit_nu": true
+    },
+    {
+      "name": "frac_stat",
+      "nu": 0.5,
+      "n_freqs": 0,
+      "fit_nu": true
+    },
+    {
+      "name": "non_frac_non_stat",
+      "nu": 1.0,
+      "n_freqs": 2,
+      "fit_nu": false
+    },
+    {
+      "name": "non_frac_stat",
+      "nu": 1.0,
+      "n_freqs": 0,
+      "fit_nu": false
+    }
+  ],
+  "output_root": "examples/real_data/output"
+}

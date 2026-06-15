@@ -1,0 +1,138 @@
+{
+  "true": {
+    "nu": 0.5,
+    "n_freqs": 2,
+    "m": 4,
+    "m_beta": 1,
+    "anisotropy": true,
+    "theta_logkappa": [
+      -0.03706583030800162,
+      1.6268122904761078,
+      0.38448705655546167,
+      -7.379076011438644e-18,
+      -5.451658987404848e-19,
+      1.4035755144190005e-17,
+      -0.0008352823028356926,
+      -0.0009630290280469907,
+      0.000396295977646138
+    ],
+    "theta_logsigma": [
+      -0.07994205870590561,
+      -4.193395961469498e-18,
+      0.0003772905499555072,
+      -0.7356579173038482,
+      1.4868907181693143e-16,
+      0.00043583736003671757,
+      -0.17387398193745165,
+      9.361562202852474e-17,
+      -0.0001775590196052706
+    ],
+    "theta_vx": [
+      -1.2079226507921704e-15,
+      -6.59174530325309e-18,
+      -1.6550726497135384,
+      -8.310712884386623e-17,
+      -3.259648245167817e-16,
+      -1.661800410669383e-17,
+      1.655072649713545,
+      -2.205716349311975e-16,
+      -4.2027822772223786e-15
+    ],
+    "theta_vy": [
+      -1.5815691938699587e-17,
+      6.630225691910688e-17,
+      1.8703755065982345e-16,
+      3.942009301010881e-17,
+      -2.786000540089529,
+      4.845636732685739e-16,
+      -1.4349521766999525e-16,
+      -1.1440883913503905e-16,
+      -1.9192269326875727e-17
+    ],
+    "seed": 1
+  },
+  "data": {
+    "mesh_size": 100,
+    "domain_x": [
+      0.0,
+      10.0
+    ],
+    "domain_y": [
+      0.0,
+      10.0
+    ],
+    "extension_factor": 2.0,
+    "extension_range": null,
+    "extension_distance": 3.0,
+    "outer_mesh_size": null,
+    "outer_mesh_factor": 1.0,
+    "n_obs": 500,
+    "n_pred": 1000,
+    "n_realizations": 1,
+    "sigmae": 0.1,
+    "data_seed": 42,
+    "sim_seed": 1
+  },
+  "fit": {
+    "m": null,
+    "m_beta": null,
+    "anisotropy": null
+  },
+  "init": {
+    "lognu": -0.6931471805599453,
+    "logsigmae": -2.302585093,
+    "logkappa0": -0.9162907319,
+    "logsigma0": 0.0,
+    "v0": 0.01
+  },
+  "jitter": {
+    "enabled": true,
+    "fraction": 0.5
+  },
+  "priors": {
+    "nu_upper_bound": 2.0,
+    "nu_mean": 1.0,
+    "nu_hpd_length": 1.8,
+    "sigmae_bound": 0.1,
+    "sigmae_alpha": 0.5,
+    "range_bound": 5.0,
+    "range_alpha": 0.5,
+    "sigma_bound": 1.0,
+    "sigma_alpha": 0.5,
+    "anisotropy_bound": 4.0,
+    "anisotropy_alpha": 0.05
+  },
+  "penalties": {
+    "range": 1.0,
+    "sd": 1.0,
+    "anisotropy": 1.0,
+    "mean_covariates": 1.0,
+    "calibrate_ns": true,
+    "c_ns_range": 10.0,
+    "c_ns_sd": 10.0,
+    "c_ns_anisotropy": 10.0,
+    "ns_alpha": 0.05,
+    "ns_samples": 20000,
+    "ns_seed": 0
+  },
+  "optimization": {
+    "max_iter": 500,
+    "lbfgs_iter": 200,
+    "lr": 0.01,
+    "ftol_rel": 1e-06,
+    "gtol": 1e-06,
+    "log_every": 1000
+  },
+  "plots": {
+    "make_plots": true,
+    "quiver_stride": 5,
+    "crop_to_domain": true,
+    "plot_true_sd": false,
+    "iso_corr_n_pts_x": 10,
+    "iso_corr_n_pts_y": 10,
+    "iso_corr_scale": 1.0,
+    "quiver_length_scale": 3.0,
+    "marg_sd_batch": 128,
+    "plot_dpi": 300
+  }
+}

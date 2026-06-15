@@ -1,0 +1,161 @@
+[
+  {
+    "name": "frac_stat",
+    "sweep_name": "n_obs",
+    "sweep_values": [
+      125,
+      500,
+      1000
+    ],
+    "n_reps": 25,
+    "spec_name": "stationary",
+    "output_dir": "examples/simulation_study/output/frac_stat"
+  },
+  {
+    "name": "frac_non_stat_varying_realizations",
+    "sweep_name": "n_realizations",
+    "sweep_values": [
+      1,
+      10,
+      25
+    ],
+    "n_reps": 25,
+    "spec_name": "non_stationary"
+  },
+  {
+    "name": "frac_non_stat",
+    "sweep_name": "n_obs",
+    "sweep_values": [
+      125,
+      500,
+      1000
+    ],
+    "n_reps": 25,
+    "spec_name": "non_stationary"
+  },
+  {
+    "name": "frac_non_stat_nu075",
+    "sweep_name": "n_obs",
+    "sweep_values": [
+      125,
+      500,
+      1000
+    ],
+    "n_reps": 25,
+    "spec_name": "non_stationary_nu075"
+  },
+  {
+    "name": "compare_ns_models",
+    "sweep_name": "n_obs",
+    "sweep_values": [
+      125,
+      500,
+      1000
+    ],
+    "n_reps": 25,
+    "spec_name": "non_stationary",
+    "models": [
+      {
+        "name": "frac_stat",
+        "nu": 0.5,
+        "n_freqs": 0,
+        "fit_nu": false
+      },
+      {
+        "name": "frac_non_stat_B8_C2",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": false,
+        "c_ns_range": 2.0,
+        "c_ns_sd": 2.0,
+        "c_ns_anisotropy": 2.0
+      },
+      {
+        "name": "frac_non_stat_B8_C5",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": false,
+        "c_ns_range": 5.0,
+        "c_ns_sd": 5.0,
+        "c_ns_anisotropy": 5.0
+      },
+      {
+        "name": "frac_non_stat_B8_C10",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": false,
+        "c_ns_range": 10.0,
+        "c_ns_sd": 10.0,
+        "c_ns_anisotropy": 10.0
+      },
+      {
+        "name": "frac_non_stat_B24_C2",
+        "nu": 0.5,
+        "n_freqs": 4,
+        "fit_nu": false,
+        "c_ns_range": 2.0,
+        "c_ns_sd": 2.0,
+        "c_ns_anisotropy": 2.0
+      },
+      {
+        "name": "frac_non_stat_B24_C5",
+        "nu": 0.5,
+        "n_freqs": 4,
+        "fit_nu": false,
+        "c_ns_range": 5.0,
+        "c_ns_sd": 5.0,
+        "c_ns_anisotropy": 5.0
+      },
+      {
+        "name": "frac_non_stat_B24_C10",
+        "nu": 0.5,
+        "n_freqs": 4,
+        "fit_nu": false,
+        "c_ns_range": 10.0,
+        "c_ns_sd": 10.0,
+        "c_ns_anisotropy": 10.0
+      }
+    ]
+  },
+  {
+    "name": "compare_m_non_stat",
+    "sweep_name": "n_obs",
+    "sweep_values": [
+      125,
+      500,
+      1000
+    ],
+    "n_reps": 25,
+    "spec_name": "non_stationary_m4",
+    "models": [
+      {
+        "name": "frac_non_stat_m1",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": true,
+        "m": 1
+      },
+      {
+        "name": "frac_non_stat_m2",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": true,
+        "m": 2
+      },
+      {
+        "name": "frac_non_stat_m3",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": true,
+        "m": 3
+      },
+      {
+        "name": "frac_non_stat_m4",
+        "nu": 0.5,
+        "n_freqs": 2,
+        "fit_nu": true,
+        "m": 4
+      }
+    ]
+  }
+]

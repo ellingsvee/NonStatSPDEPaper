@@ -1,0 +1,138 @@
+{
+  "true": {
+    "nu": 0.75,
+    "n_freqs": 2,
+    "m": 2,
+    "m_beta": 1,
+    "anisotropy": true,
+    "theta_logkappa": [
+      -0.7135581778,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "theta_logsigma": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "theta_vx": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "theta_vy": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "seed": 1
+  },
+  "data": {
+    "mesh_size": 100,
+    "domain_x": [
+      0.0,
+      10.0
+    ],
+    "domain_y": [
+      0.0,
+      10.0
+    ],
+    "extension_factor": 2.0,
+    "extension_range": null,
+    "extension_distance": 3.0,
+    "outer_mesh_size": null,
+    "outer_mesh_factor": 1.0,
+    "n_obs": 500,
+    "n_pred": 1000,
+    "n_realizations": 1,
+    "sigmae": 0.1,
+    "data_seed": 42,
+    "sim_seed": 1
+  },
+  "fit": {
+    "m": null,
+    "m_beta": null,
+    "anisotropy": null
+  },
+  "init": {
+    "lognu": -0.2876820725,
+    "logsigmae": -2.302585093,
+    "logkappa0": -0.7135581778,
+    "logsigma0": 0.0,
+    "v0": 0.01
+  },
+  "jitter": {
+    "enabled": true,
+    "fraction": 0.5
+  },
+  "priors": {
+    "nu_upper_bound": 2.0,
+    "nu_mean": 1.0,
+    "nu_hpd_length": 1.8,
+    "sigmae_bound": 0.1,
+    "sigmae_alpha": 0.5,
+    "range_bound": 5.0,
+    "range_alpha": 0.5,
+    "sigma_bound": 1.0,
+    "sigma_alpha": 0.5,
+    "anisotropy_bound": 4.0,
+    "anisotropy_alpha": 0.05
+  },
+  "penalties": {
+    "range": 1.0,
+    "sd": 1.0,
+    "anisotropy": 1.0,
+    "mean_covariates": 1.0,
+    "calibrate_ns": true,
+    "c_ns_range": 10.0,
+    "c_ns_sd": 10.0,
+    "c_ns_anisotropy": 10.0,
+    "ns_alpha": 0.05,
+    "ns_samples": 20000,
+    "ns_seed": 0
+  },
+  "optimization": {
+    "max_iter": 500,
+    "lbfgs_iter": 200,
+    "lr": 0.01,
+    "ftol_rel": 1e-06,
+    "gtol": 1e-06,
+    "log_every": 1000
+  },
+  "plots": {
+    "make_plots": true,
+    "quiver_stride": 5,
+    "crop_to_domain": true,
+    "plot_true_sd": false,
+    "iso_corr_n_pts_x": 10,
+    "iso_corr_n_pts_y": 10,
+    "iso_corr_scale": 1.0,
+    "quiver_length_scale": 3.0,
+    "marg_sd_batch": 128,
+    "plot_dpi": 300
+  }
+}

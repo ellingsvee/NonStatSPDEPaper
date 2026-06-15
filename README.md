@@ -1,43 +1,30 @@
-# Fractional Non-Stationary SPDE Models
+# Fractional and Non-stationary SPDE
 
-A Python implementation based on the paper *"Non-stationary Spatial Modeling Using Fractional SPDEs"*.
+An implementation of the model described in Non-stationary Spatial Modeling using Fractional SPDEs.
 
 ## Installation
 
-Use the [uv](https://github.com/astral-sh/uv) package manager to install dependencies, and run code.
+Make sure you have the following installed on your system:
+
+- `Python3 >=3.12`: See NOTE or [Download Python](https://www.python.org/downloads/)
+- SuiteSparse [See Official GitHub repo](https://github.com/DrTimothyAldenDavis/SuiteSparse)
+- CUDA and cuDSS (for GPU)
+- `uv`: Recommended package manager. See [Installing uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+> NOTE: See [Installing python](https://docs.astral.sh/uv/guides/install-python/) for installing Python using `uv`.
+
+Install the Python dependencies and build the package with `uv`:
 
 ```bash
-uv sync
-```
-**Note**: This package requires R's `fmesher` package for mesh generation. Ensure R is installed and the `fmesher` package is available via `rpy2`.
-
-## Example
-
-Three example notebook demonstrate the key features:
-
-- **[example.ipynb](example.ipynb)**: Complete workflow with mesh construction, parameter estimation, and prediction
-
-## Repository Structure
-
-```
-FracNonStatSPDE/
-├── spde/              # Core SPDE implementation
-│   ├── model.py       # Main SPDEModel class
-│   ├── mesh.py        # Mesh generation and management
-│   ├── parameters.py  # Parameter handling and priors
-│   ├── matrices.py    # SPDE matrix assembly
-│   ├── inference.py   # Likelihood and prediction
-│   └── ...
-├── custom_autograd/   # Custom PyTorch autograd operations
-├── utils/             # Utility scripts
-└── example.ipynb     # Tutorial notebook
+uv sync --all-extras
+uv build
 ```
 
-## Notes
+The fractional/sparse linear algebra is provided by the `sparsejax`
+dependency, which builds a native (Rust + CUDA) extension during install. If you
+edit `sparsejax` itself, rebuild with `uv sync --reinstall && uv build`.
 
-- This is a research implementation focused on the core methodology
-- Simulation study and case study scripts are not included
+## Examples
 
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENCE) file for details.
+The `examples/` directory contains the simulation study, real-data case
+studies, and benchmarks from the paper. See [`examples/README.md`](examples/README.md).
